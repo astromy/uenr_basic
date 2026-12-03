@@ -21,7 +21,7 @@ import java.util.UUID;
  * @author enock
  */
 @Entity
-//@Table(name="TeacherKlassSubjects")
+@Table(name="teachr_klass_subject")
 @Setter
 @Getter
 @AllArgsConstructor
