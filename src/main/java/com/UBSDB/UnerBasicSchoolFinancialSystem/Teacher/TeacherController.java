@@ -297,7 +297,6 @@ private StudentService StudS;
         @GetMapping ("/deleteAllTKS")
         public String deleteAllTKS(){
         try {
-        
        // TKSs.deleteAllTKS();
         return "done";
         }catch (Exception ex){
