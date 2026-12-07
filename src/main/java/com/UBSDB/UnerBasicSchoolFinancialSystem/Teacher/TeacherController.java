@@ -390,25 +390,23 @@ private StudentService StudS;
         t=TS.findTeacher(t.getTeacherId());
       Long TeacherId=t.getTeacherId();
       model.addAttribute("TeacherId",TeacherId);
-    model.addAttribute("Teacher",t);
-    System.out.println(t.getTkss().toString());
-    if(t.getTkss().stream().filter(c->c.getKlas().getClassName()
+      model.addAttribute("Teacher",t);
+      System.out.println(t.getTkss().toString());
+      if(t.getTkss().stream().filter(c->c.getKlas().getClassName()
             .equalsIgnoreCase("JHS3A")).findFirst().isPresent()
             &&!MDS.findAllMocksByDate(LocalDate.now()).isEmpty()){
-    
- 
-     model.addAttribute("LinkMock", true);
-   
-    }
+      model.addAttribute("LinkMock", true);
+      }
     //Giving Teachers Access to save student daily classess fee
-    if(t.getTeacherStatus().equals("NotClassTeacher")){
+      if(t.getTeacherStatus().equals("NotClassTeacher")){
     
-    }else{
+      }else{
         model.addAttribute("FeePayment",true); 
         model.addAttribute ("assignedClass",t.getClassTeacher());
         model.addAttribute("Feeklass",TS.findbyStaffId(principal.getName()).getClassTeacher());
-    }
-      }catch (Exception ex){
+      }
+        }catch (Exception ex){
+
          model.addAttribute("err","contact admin or developer");
    
         }
