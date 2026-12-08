@@ -21,13 +21,13 @@ import java.util.UUID;
  * @author enock
  */
 @Entity
-@Table(name="teachr_klass_subject")
+@Table(name="teacher_class_subject")
 @Setter
 @Getter
 @AllArgsConstructor
 public class TeachrKlassSubject  {
     @Id
-  // @GeneratedValue(strategy = GenerationType.UUID)
+   @GeneratedValue(strategy = GenerationType.UUID)
     private UUID teacherKlassSubjectId;
 
     public TeachrKlassSubject() {
