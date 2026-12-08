@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  Shared page chrome for every portal.
+
+  Usage inside a page:
+    <head>  ... <th:block th:replace="~{fragments/layout :: styles}"></th:block> ... </head>
+    <body>
+      <header th:replace="~{fragments/layout :: topbar('Finance Portal', '/FinancePortal/')}"></header>
+      <div class="container-fluid ubs-shell"><div class="row ubs-row">
+        <aside class="col-lg-3 ubs-sidebar"><nav th:replace="~{fragments/sidebar :: finance}"></nav></aside>
+        <main class="col-lg-9 ubs-main"> ...page content... </main>
+      </div></div>
+      <th:block th:replace="~{fragments/layout :: appScripts}"></th:block>
+    </body>
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Common stylesheets (Bootstrap 4 is what the pages' JavaScript is written for) -->
+    <th:block th:fragment="styles">
+        <link rel="icon" type="image/png" th:href="@{/img/brand/favicon.png}">
+        <link th:href="@{/vendor/inter/inter.css}" rel="stylesheet">
+        <link th:href="@{/vendor/bootstrap/bootstrap.min.css}" rel="stylesheet">
+        <link th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}" rel="stylesheet">
+        <link th:href="@{/vendor/datatables/datatables.css}" rel="stylesheet">
+        <link th:href="@{/css/ubs.css}" rel="stylesheet">
+    </th:block>
+</head>
+<body>
+
+<!-- Top bar. portal = label under the school name, home = brand link target -->
+<header class="ubs-topbar" th:fragment="topbar(portal, home)">
+    <button type="button" class="ubs-menu-btn" data-ubs-toggle="sidebar" aria-label="Open menu">
+        <i class="bi bi-list"></i>
+    </button>
+    <a class="ubs-brand" th:href="@{${home}}">
+        <img th:src="@{/img/brand/uenr-logo.png}" alt="UENR logo">
+        <span class="ubs-brand-text">
+            <span class="ubs-brand-name">UENR Basic School</span>
+            <span class="ubs-brand-portal" th:text="${portal}">Portal</span>
+        </span>
+    </a>
+    <span class="ubs-topbar-spacer"></span>
+    <div class="ubs-topbar-actions">
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-box-arrow-right"></i>Sign out
+            </button>
+        </form>
+    </div>
+</header>
+
+<!-- Admin top bar: same as above plus the student search (#search / searchStudent() are used by Student/AllStudent) -->
+<header class="ubs-topbar" th:fragment="topbarSearch(portal, home)">
+    <button type="button" class="ubs-menu-btn" data-ubs-toggle="sidebar" aria-label="Open menu">
+        <i class="bi bi-list"></i>
+    </button>
+    <a class="ubs-brand" th:href="@{${home}}">
+        <img th:src="@{/img/brand/uenr-logo.png}" alt="UENR logo">
+        <span class="ubs-brand-text">
+            <span class="ubs-brand-name">UENR Basic School</span>
+            <span class="ubs-brand-portal" th:text="${portal}">Portal</span>
+        </span>
+    </a>
+    <span class="ubs-topbar-spacer"></span>
+    <form class="ubs-search m-0" role="search"
+          onsubmit="if (typeof searchStudent === 'function') { searchStudent(); } return false;">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search students…" name="search" id="search" class="form-control" autocomplete="off">
+    </form>
+    <div class="ubs-topbar-actions">
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-box-arrow-right"></i>Sign out
+            </button>
+        </form>
+    </div>
+</header>
+
+<!-- Scripts every shell page needs (load after the page's own jQuery/Bootstrap) -->
+<th:block th:fragment="appScripts">
+    <div class="ubs-backdrop" aria-hidden="true"></div>
+    <script th:src="@{/js/ubs.js}"></script>
+</th:block>
+
+</body>
+</html>

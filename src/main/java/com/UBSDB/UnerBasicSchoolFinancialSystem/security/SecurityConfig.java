@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .requestMatchers("/reset","/reset/**","/api/allStudents/","/GetStudentDetails/**",
                         "/StudentPayment","/AddUserRoles","/AddUserAdmin","/bankPortal/home","/BankPortal/CheckStudent",
                         "/Paystack/**").permitAll().requestMatchers
-                ("/css/**","/script/**","/css/pro-pics/**","/css/stud-pics/**").permitAll()
+                ("/css/**","/js/**","/img/**","/vendor/**","/css/pro-pics/**","/css/stud-pics/**").permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .formLogin().loginPage("/login").successHandler(customAuthenticationSuccessHandler).permitAll()

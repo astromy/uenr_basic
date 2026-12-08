@@ -23,7 +23,7 @@ public class ReceiptController {
  public String findReceipt (Model model , @PathVariable("id")Long id){
  
      
- return "receipt";
+ return "Receipt";
  } 
   @GetMapping("/findStudReceipt/{id}")
  public String findReceiptStud (Model model , @PathVariable("id")String id){

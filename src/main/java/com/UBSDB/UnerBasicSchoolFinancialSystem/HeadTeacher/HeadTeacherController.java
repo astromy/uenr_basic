@@ -36,6 +36,7 @@ public class HeadTeacherController {
     @GetMapping("/")
     public String HeadTeacherPortal(Model model,Principal p){
     model.addAttribute("user",p);
+        model.addAttribute("home", true); // shows the welcome panel on the portal home screen
     return "HeadTeacherPortal";
     }
     @GetMapping("/AssignClassTeacher/{TeacherId}/{ClassId}")

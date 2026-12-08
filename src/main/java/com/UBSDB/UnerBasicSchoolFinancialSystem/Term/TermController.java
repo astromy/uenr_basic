@@ -97,7 +97,7 @@ public class TermController {
              case "Admin":
                  return "index";
              default:
-                 return "login";
+                 return "Login";
          }
     }
     return null;

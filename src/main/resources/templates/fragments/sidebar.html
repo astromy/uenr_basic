@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!--
+  Sidebar menus, one fragment per portal. They are rendered inside the calling
+  page, so conditions such as ${ExcelTermsFinance} or ${assignedClass} use that
+  page's model, and onclick handlers call functions defined on that page.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ============================ Administration ============================ -->
+<nav class="side-nav" th:fragment="admin" aria-label="Administration menu">
+    <div class="side-section">Overview</div>
+    <a class="side-link" th:href="@{/Admin/home}"><i class="bi bi-grid-1x2"></i>Dashboard</a>
+    <a class="side-link" th:href="@{/Performance/}"><i class="bi bi-graph-up-arrow"></i>Performance Analytics</a>
+    <a class="side-link" th:href="@{/Admin/activity-logs}"><i class="bi bi-activity"></i>Activity Logs</a>
+
+    <div class="side-section">People</div>
+    <a class="side-link" th:href="@{/Studentgeneral}"><i class="bi bi-mortarboard"></i>Students</a>
+    <a class="side-link" th:href="@{/Teachergeneral}"><i class="bi bi-person-badge"></i>Teachers</a>
+    <a class="side-link" th:href="@{/usergeneral}"><i class="bi bi-people"></i>Users</a>
+    <a class="side-link" th:href="@{/SelectExcelFileToUpload}"><i class="bi bi-upload"></i>Upload Student File</a>
+
+    <div class="side-section">Academics</div>
+    <a class="side-link" th:href="@{/ClassTeachers}"><i class="bi bi-easel"></i>Classes</a>
+    <a class="side-link" th:href="@{/GellSubjects}"><i class="bi bi-journal-bookmark"></i>Subjects</a>
+    <a class="side-link" th:href="@{/Courses}"><i class="bi bi-book"></i>Courses</a>
+    <a class="side-link" th:href="@{/mockgeneral}"><i class="bi bi-clipboard-check"></i>Assessment</a>
+    <a class="side-link" th:href="@{/getAllTerms}"><i class="bi bi-calendar-week"></i>Assessment Week</a>
+    <a class="side-link" th:href="@{/Termgeneral}"><i class="bi bi-calendar2-range"></i>Terms</a>
+    <a class="side-link" th:href="@{/showAcademicForm}"><i class="bi bi-calendar-check"></i>Academic Year</a>
+    <a class="side-link" th:href="@{/manageArtenary}"><i class="bi bi-calendar-event"></i>Weekly Activities</a>
+
+    <div class="side-section">Finance</div>
+    <a class="side-link" th:href="@{/SearchForm/}"><i class="bi bi-cash-coin"></i>Payments</a>
+    <a class="side-link" th:href="@{/Defaulters/}"><i class="bi bi-exclamation-octagon"></i>Defaulters</a>
+
+    <div class="side-section">Communication</div>
+    <a class="side-link" th:href="@{/ShowSendSmsForm/}"><i class="bi bi-chat-dots"></i>Send SMS</a>
+
+    <div class="side-section">Account</div>
+    <a class="side-link" th:href="@{/updateUser}"><i class="bi bi-person-gear"></i>My Account</a>
+</nav>
+
+<!-- ================================ Finance =============================== -->
+<nav class="side-nav" th:fragment="finance" aria-label="Finance menu">
+    <div class="side-section">Fees &amp; Billing</div>
+    <a class="side-link" th:href="@{/FinancePortal/classes/}"><i class="bi bi-easel"></i>Classes &amp; Students</a>
+    <a class="side-link" th:href="@{/FinancePortal/AllFees/}"><i class="bi bi-list-columns-reverse"></i>All Fees</a>
+    <a class="side-link" th:href="@{/FinancePortal/ShowSchoolFeesForm}"><i class="bi bi-plus-circle"></i>Add Fees (Term)</a>
+    <button type="button" class="side-link" data-toggle="modal" data-target="#billingConfirmationModal"
+            aria-controls="billingConfirmationModal">
+        <i class="bi bi-receipt"></i>Run Billing Process
+    </button>
+
+    <div class="side-section">Payments</div>
+    <a class="side-link" th:href="@{/SearchForm/}"><i class="bi bi-search"></i>Search Payment</a>
+    <th:block th:if="${ExcelTermsFinance}">
+        <button type="button" class="side-link" onclick="UploadPayment();"><i class="bi bi-cloud-upload"></i>Upload Payments</button>
+        <script>
+            function UploadPayment() {
+                $("#UploadPayment").modal("show");
+            }
+        </script>
+    </th:block>
+
+    <div class="side-section">Expenses</div>
+    <a class="side-link" th:href="@{/FinancePortal/expenses/list}"><i class="bi bi-wallet2"></i>Manage Expenses</a>
+    <a class="side-link" th:href="@{/FinancePortal/expenses/report}"><i class="bi bi-bar-chart"></i>Expense Report</a>
+
+    <div class="side-section">Account</div>
+    <a class="side-link" th:href="@{/updateUser}"><i class="bi bi-person-gear"></i>My Account</a>
+</nav>
+
+<!-- ============================= Head Teacher ============================= -->
+<nav class="side-nav" th:fragment="headTeacher" aria-label="Head teacher menu">
+    <div class="side-section">School</div>
+    <a class="side-link" th:href="@{/Claases}"><i class="bi bi-mortarboard"></i>Student List</a>
+    <a class="side-link" th:href="@{/ClassTeachers}"><i class="bi bi-easel"></i>Classes</a>
+    <a class="side-link" th:href="@{/FindAllTeachers}"><i class="bi bi-person-badge"></i>Teacher List</a>
+    <a class="side-link" th:href="@{/TeacherForm}"><i class="bi bi-person-plus"></i>Add Teacher</a>
+
+    <div class="side-section">Academics</div>
+    <a class="side-link" th:href="@{/getAllTerms}"><i class="bi bi-clipboard-check"></i>Assessment</a>
+    <a class="side-link" th:href="@{/manageArtenary}"><i class="bi bi-calendar-event"></i>Weekly Activities</a>
+
+    <div class="side-section">Account</div>
+    <a class="side-link" th:href="@{/updateUser}"><i class="bi bi-person-gear"></i>My Account</a>
+</nav>
+
+<!-- ================================ Teacher =============================== -->
+<nav class="side-nav" th:fragment="teacher" aria-label="Teacher menu">
+    <div class="side-section">My Class</div>
+    <a class="side-link" th:href="@{/TeacherPortal/Classes/}"><i class="bi bi-clipboard-check"></i>Assessment</a>
+    <a class="side-link" th:if="${assignedClass}"
+       th:href="@{/TeacherPortal/Students/{ClassId}(ClassId=${assignedClass})}"><i class="bi bi-mortarboard"></i>Student List</a>
+    <a class="side-link" th:if="${assignedClass}"
+       th:href="@{/TeacherPortal/GetClassAssessmentTeahcer/{ClassId}(ClassId=${assignedClass})}"><i class="bi bi-file-earmark-text"></i>Exam Report</a>
+    <a class="side-link" th:if="${Attendance}"
+       th:href="@{/TeacherPortal/AttendanceForm/{ClassId}(ClassId=${ClassId})}"><i class="bi bi-calendar2-check"></i>Attendance Sheet</a>
+    <a class="side-link" th:if="${LinkMock}"
+       th:href="@{/TeacherPortal/mockgeneralTeacherPortal/{ClassId}(ClassId=${ClassId})}"><i class="bi bi-file-earmark-bar-graph"></i>Mock</a>
+
+    <div class="side-section">Account</div>
+    <a class="side-link" th:href="@{/TeacherPortal/Detail/}"><i class="bi bi-person-vcard"></i>Personal Info</a>
+    <a class="side-link" th:href="@{/updateUser}"><i class="bi bi-person-gear"></i>My Account</a>
+</nav>
+
+<!-- ================================ Student =============================== -->
+<nav class="side-nav" th:fragment="student" aria-label="Student menu">
+    <div class="side-section">Learning</div>
+    <button type="button" class="side-link" onclick="ViewTerms();"><i class="bi bi-clipboard-check"></i>Assessment</button>
+    <button type="button" class="side-link" onclick="showAnalytics();"><i class="bi bi-graph-up-arrow"></i>Performance Analytics</button>
+    <button type="button" class="side-link" onclick="showTutorialForm();"><i class="bi bi-laptop"></i>E-Learning</button>
+    <button type="button" class="side-link" onclick="showMountedCourses();"><i class="bi bi-book"></i>Mounted Courses</button>
+    <button type="button" class="side-link" onclick="showWeeklyActivities();"><i class="bi bi-calendar-event"></i>Weekly Activities
+        <span id="weeklyActivitiesBadge" class="side-badge" style="display: none;">0</span></button>
+
+    <div class="side-section">Fees</div>
+    <button type="button" class="side-link" onclick="GetStudentTermlyBills();"><i class="bi bi-receipt"></i>Term Bill</button>
+    <a class="side-link is-highlight" target="_blank" rel="noopener"
+       th:href="@{/Paystack/Pay/{id}(id=${user != null ? user : StudentId})}"><i class="bi bi-credit-card"></i>Pay Fees Online</a>
+
+    <div class="side-section">Account</div>
+    <a class="side-link" th:href="@{/StudentPortal/Detail/}"><i class="bi bi-person-vcard"></i>Personal Info</a>
+    <a class="side-link" th:href="@{/updateUser}"><i class="bi bi-person-gear"></i>My Account</a>
+</nav>
+
+</body>
+</html>

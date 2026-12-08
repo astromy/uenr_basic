@@ -390,6 +390,7 @@ private StudentService StudS;
       Long TeacherId=t.getTeacherId();
       model.addAttribute("TeacherId",TeacherId);
       model.addAttribute("Teacher",t);
+      model.addAttribute("home", true); // shows the welcome panel on the portal home screen
       System.out.println(t.getTkss().toString());
       if(t.getTkss().stream().filter(c->c.getKlas().getClassName()
             .equalsIgnoreCase("JHS3A")).findFirst().isPresent()

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  Welcome panels for each portal's home screen. The home controllers set ${home};
+  pages include these as:
+    <th:block th:if="${home}"><section th:replace="~{fragments/home :: finance}"></section></th:block>
+  Tiles reuse the same links and onclick handlers as the sidebar menus.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ================================ Finance =============================== -->
+<section th:fragment="finance" class="ubs-welcome">
+    <div class="ubs-hero">
+        <div class="ubs-hero-eyebrow">Finance Portal</div>
+        <h2>Welcome back</h2>
+        <p>Record payments, manage term fees and billing, and keep track of school expenses.</p>
+    </div>
+    <div class="ubs-tiles mb-4">
+        <a class="ubs-tile" th:href="@{/FinancePortal/classes/}">
+            <span class="ubs-tile-icon"><i class="bi bi-easel"></i></span>
+            <span><span class="ubs-tile-title">Classes &amp; Students</span><span class="ubs-tile-desc">Find a student, take a payment, view bills</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/SearchForm/}">
+            <span class="ubs-tile-icon is-green"><i class="bi bi-search"></i></span>
+            <span><span class="ubs-tile-title">Search Payment</span><span class="ubs-tile-desc">Look up a payment or receipt</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/FinancePortal/AllFees/}">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-list-columns-reverse"></i></span>
+            <span><span class="ubs-tile-title">All Fees</span><span class="ubs-tile-desc">Fees set for each class and term</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/FinancePortal/expenses/list}">
+            <span class="ubs-tile-icon is-red"><i class="bi bi-wallet2"></i></span>
+            <span><span class="ubs-tile-title">Manage Expenses</span><span class="ubs-tile-desc">Record and approve spending</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/FinancePortal/expenses/report}">
+            <span class="ubs-tile-icon"><i class="bi bi-bar-chart"></i></span>
+            <span><span class="ubs-tile-title">Expense Report</span><span class="ubs-tile-desc">Income and spending by period</span></span>
+        </a>
+        <button type="button" class="ubs-tile" data-toggle="modal" data-target="#billingConfirmationModal">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-receipt"></i></span>
+            <span><span class="ubs-tile-title">Run Billing Process</span><span class="ubs-tile-desc">Assign this term's bills to students</span></span>
+        </button>
+    </div>
+</section>
+
+<!-- ============================= Head Teacher ============================= -->
+<section th:fragment="headTeacher" class="ubs-welcome">
+    <div class="ubs-hero">
+        <div class="ubs-hero-eyebrow">Head Teacher Portal</div>
+        <h2>Welcome back</h2>
+        <p>Oversee classes, teachers and assessment across the school.</p>
+    </div>
+    <div class="ubs-tiles mb-4">
+        <a class="ubs-tile" th:href="@{/Claases}">
+            <span class="ubs-tile-icon"><i class="bi bi-mortarboard"></i></span>
+            <span><span class="ubs-tile-title">Student List</span><span class="ubs-tile-desc">Students by class</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/ClassTeachers}">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-easel"></i></span>
+            <span><span class="ubs-tile-title">Classes</span><span class="ubs-tile-desc">Class teachers and assignments</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/FindAllTeachers}">
+            <span class="ubs-tile-icon is-green"><i class="bi bi-person-badge"></i></span>
+            <span><span class="ubs-tile-title">Teacher List</span><span class="ubs-tile-desc">All teaching staff</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/getAllTerms}">
+            <span class="ubs-tile-icon"><i class="bi bi-clipboard-check"></i></span>
+            <span><span class="ubs-tile-title">Assessment</span><span class="ubs-tile-desc">Class results by term</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/manageArtenary}">
+            <span class="ubs-tile-icon is-red"><i class="bi bi-calendar-event"></i></span>
+            <span><span class="ubs-tile-title">Weekly Activities</span><span class="ubs-tile-desc">Plan the school week</span></span>
+        </a>
+    </div>
+</section>
+
+<!-- ================================ Teacher =============================== -->
+<section th:fragment="teacher" class="ubs-welcome">
+    <div class="ubs-hero">
+        <div class="ubs-hero-eyebrow">Teacher Portal</div>
+        <h2>Welcome back<th:block th:if="${Teacher != null and Teacher.firstName != null}">, <span th:text="${Teacher.firstName}">Teacher</span></th:block></h2>
+        <p>Enter assessment, take attendance and follow your class's progress.</p>
+    </div>
+    <div class="ubs-tiles mb-4">
+        <a class="ubs-tile" th:href="@{/TeacherPortal/Classes/}">
+            <span class="ubs-tile-icon"><i class="bi bi-clipboard-check"></i></span>
+            <span><span class="ubs-tile-title">Assessment</span><span class="ubs-tile-desc">Enter and review scores</span></span>
+        </a>
+        <a class="ubs-tile" th:if="${assignedClass}" th:href="@{/TeacherPortal/Students/{ClassId}(ClassId=${assignedClass})}">
+            <span class="ubs-tile-icon is-green"><i class="bi bi-mortarboard"></i></span>
+            <span><span class="ubs-tile-title">My Class</span><span class="ubs-tile-desc" th:text="${'Students in ' + assignedClass}">Students in your class</span></span>
+        </a>
+        <a class="ubs-tile" th:if="${assignedClass}" th:href="@{/TeacherPortal/GetClassAssessmentTeahcer/{ClassId}(ClassId=${assignedClass})}">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-file-earmark-text"></i></span>
+            <span><span class="ubs-tile-title">Exam Report</span><span class="ubs-tile-desc">Class report for the term</span></span>
+        </a>
+        <a class="ubs-tile" th:href="@{/TeacherPortal/Detail/}">
+            <span class="ubs-tile-icon"><i class="bi bi-person-vcard"></i></span>
+            <span><span class="ubs-tile-title">Personal Info</span><span class="ubs-tile-desc">Your staff record</span></span>
+        </a>
+    </div>
+</section>
+
+<!-- ================================ Student =============================== -->
+<section th:fragment="student" class="ubs-welcome">
+    <div class="ubs-hero">
+        <div class="ubs-hero-eyebrow">Student Portal</div>
+        <h2>Welcome back</h2>
+        <p>Check results and bills, pay fees online and keep up with weekly activities.</p>
+    </div>
+    <div class="ubs-tiles mb-4">
+        <button type="button" class="ubs-tile" onclick="ViewTerms();">
+            <span class="ubs-tile-icon"><i class="bi bi-clipboard-check"></i></span>
+            <span><span class="ubs-tile-title">Assessment</span><span class="ubs-tile-desc">Results for each term</span></span>
+        </button>
+        <button type="button" class="ubs-tile" onclick="GetStudentTermlyBills();">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-receipt"></i></span>
+            <span><span class="ubs-tile-title">Term Bill</span><span class="ubs-tile-desc">What is owed this term</span></span>
+        </button>
+        <a class="ubs-tile" target="_blank" rel="noopener" th:href="@{/Paystack/Pay/{id}(id=${user != null ? user : StudentId})}">
+            <span class="ubs-tile-icon is-green"><i class="bi bi-credit-card"></i></span>
+            <span><span class="ubs-tile-title">Pay Fees Online</span><span class="ubs-tile-desc">Card or mobile money via Paystack</span></span>
+        </a>
+        <button type="button" class="ubs-tile" onclick="showAnalytics();">
+            <span class="ubs-tile-icon"><i class="bi bi-graph-up-arrow"></i></span>
+            <span><span class="ubs-tile-title">Performance</span><span class="ubs-tile-desc">Progress across terms</span></span>
+        </button>
+        <button type="button" class="ubs-tile" onclick="showTutorialForm();">
+            <span class="ubs-tile-icon is-red"><i class="bi bi-laptop"></i></span>
+            <span><span class="ubs-tile-title">E-Learning</span><span class="ubs-tile-desc">Lesson videos</span></span>
+        </button>
+        <button type="button" class="ubs-tile" onclick="showWeeklyActivities();">
+            <span class="ubs-tile-icon is-gold"><i class="bi bi-calendar-event"></i></span>
+            <span><span class="ubs-tile-title">Weekly Activities</span><span class="ubs-tile-desc">What's on this week</span></span>
+        </button>
+    </div>
+</section>
+
+</body>
+</html>

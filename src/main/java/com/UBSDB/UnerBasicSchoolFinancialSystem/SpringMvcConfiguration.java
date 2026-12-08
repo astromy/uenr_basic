@@ -39,7 +39,6 @@ public class SpringMvcConfiguration implements WebMvcConfigurer {
     
     //System.out.println(imageUploadPath);
     registry.addResourceHandler("/css/pro-pics/**").addResourceLocations("file:/"+imageUploadPath+"/");
-    registry.addResourceHandler("/script/**").addResourceLocations("classpath:/static/script/");
    registry.addResourceHandler("/css/**").addResourceLocations("classpath:/static/css/");
         registry.addResourceHandler("/css/pro-pics/**").addResourceLocations("classpath:/static/css/");
 

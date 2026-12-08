@@ -2,47 +2,64 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Payment Result</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link th:href="@{/css/bootstrap.min.css}" th:rel="stylesheet">
-    <link th:href="@{/css/fontawesome.css}" rel="stylesheet" type="text/css"/>
-    <style>
-        body { background:#f4f6f9; font-family:'Inter', sans-serif; }
-        .result-card { max-width:460px; margin:60px auto; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment Result · UENR Basic School</title>
+    <th:block th:replace="~{fragments/layout :: styles}"></th:block>
 </head>
 <body>
-<div class="result-card">
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-4 text-center">
+<main class="ubs-public">
+    <div class="ubs-public-brand">
+        <img th:src="@{/img/brand/uenr-logo.png}" alt="UENR logo">
+        <span class="ubs-brand-text">
+            <span class="ubs-brand-name">UENR Basic School</span>
+            <span class="ubs-brand-portal">Online fee payment</span>
+        </span>
+    </div>
+
+    <div class="ubs-public-card">
+        <div class="ubs-public-body text-center">
 
             <div th:if="${success}">
-                <i class="fa fa-check-circle text-success" style="font-size:48px;"></i>
-                <h4 class="mt-3">Payment Successful</h4>
-                <table class="table table-sm mt-3 text-start">
-                    <tr><td>Student</td><td th:text="${student != null ? student.fullName : studentId}"></td></tr>
-                    <tr><td>Amount Credited</td><td>GHS <span th:text="${#numbers.formatDecimal(amount,1,2)}"></span></td></tr>
-                    <tr th:if="${totalCharged != null and totalCharged > amount}"><td>Total Charged (incl. Paystack fee)</td><td>GHS <span th:text="${#numbers.formatDecimal(totalCharged,1,2)}"></span></td></tr>
-                    <tr><td>Reference</td><td th:text="${reference}"></td></tr>
-                    <tr th:if="${outstandingBalance != null}">
-                        <td>New Outstanding Balance</td>
-                        <td>GHS <span th:text="${#numbers.formatDecimal(outstandingBalance,1,2)}"></span></td>
-                    </tr>
-                </table>
-                <p class="text-muted small">A confirmation SMS has been sent to the registered parent number.</p>
+                <div class="ubs-result-icon is-success"><i class="bi bi-check-lg"></i></div>
+                <h1 class="h4 mb-1">Payment successful</h1>
+                <p class="text-muted mb-4">Thank you. The payment has been added to the student's account.</p>
+                <dl class="ubs-kv text-left">
+                    <div><dt>Student</dt><dd th:text="${student != null ? student.fullName : studentId}">Student</dd></div>
+                    <div><dt>Amount credited</dt><dd>GHS <span th:text="${#numbers.formatDecimal(amount, 1, 'COMMA', 2, 'POINT')}">0.00</span></dd></div>
+                    <div th:if="${totalCharged != null and totalCharged > amount}">
+                        <dt>Total charged (incl. Paystack fee)</dt>
+                        <dd>GHS <span th:text="${#numbers.formatDecimal(totalCharged, 1, 'COMMA', 2, 'POINT')}">0.00</span></dd>
+                    </div>
+                    <div><dt>Reference</dt><dd th:text="${reference}">REF</dd></div>
+                    <th:block th:if="${outstandingBalance != null}">
+                        <div th:if="${outstandingBalance < 0}">
+                            <dt>Amount still owing</dt>
+                            <dd class="is-owing">GHS <span th:text="${#numbers.formatDecimal(-outstandingBalance, 1, 'COMMA', 2, 'POINT')}">0.00</span></dd>
+                        </div>
+                        <div th:if="${outstandingBalance > 0}">
+                            <dt>Credit balance</dt>
+                            <dd class="is-credit">GHS <span th:text="${#numbers.formatDecimal(outstandingBalance, 1, 'COMMA', 2, 'POINT')}">0.00</span></dd>
+                        </div>
+                        <div th:if="${outstandingBalance == 0}">
+                            <dt>Balance</dt><dd class="is-credit">Fully paid</dd>
+                        </div>
+                    </th:block>
+                </dl>
+                <p class="text-muted small mb-0">A confirmation SMS has been sent to the registered parent number.</p>
             </div>
 
             <div th:unless="${success}">
-                <i class="fa fa-times-circle text-danger" style="font-size:48px;"></i>
-                <h4 class="mt-3">Payment Not Confirmed</h4>
-                <p th:text="${msg}"></p>
-                <p class="text-muted small" th:if="${reference}">Reference: <span th:text="${reference}"></span></p>
+                <div class="ubs-result-icon is-error"><i class="bi bi-x-lg"></i></div>
+                <h1 class="h4 mb-1">Payment not confirmed</h1>
+                <p class="text-muted" th:text="${msg}">We could not confirm this payment.</p>
+                <p class="small mb-0" th:if="${reference}">Reference: <strong th:text="${reference}">REF</strong></p>
             </div>
 
-            <a th:href="@{/login}" class="btn btn-outline-primary mt-3">Return to School Portal</a>
+            <a th:href="@{/login}" class="btn btn-outline-primary btn-block mt-4">Return to school portal</a>
         </div>
     </div>
-</div>
+
+    <p class="ubs-public-foot"><i class="bi bi-shield-lock"></i>Payments are processed securely by Paystack.</p>
+</main>
 </body>
 </html>

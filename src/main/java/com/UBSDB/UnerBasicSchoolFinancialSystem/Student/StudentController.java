@@ -761,9 +761,10 @@ public class StudentController {
     public String StudentPortal(Model model, Principal principal) throws Exception {
         String StudentId = principal.getName();
         if (this.SS.findStudent(StudentId).getStudentStatus().equals("Stopped")) {
-            return "login";
+            return "Login";
         } else {
             model.addAttribute("StudentId", StudentId);
+            model.addAttribute("home", true); // shows the welcome panel on the portal home screen
             return "StudentPortal";
         }
     }

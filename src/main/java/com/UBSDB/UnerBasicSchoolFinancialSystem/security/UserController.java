@@ -74,7 +74,7 @@ public class UserController {
       }catch(Exception ex){
           
           ex.printStackTrace();
-      return "/login";
+      return "Login";
       }
    return "";
      }

@@ -54,6 +54,7 @@ public class FinanceController {
     @GetMapping({"/"})
     public String ShowFinancePortal(Model model, Principal principal) {
         model.addAttribute("user", principal.getName());
+        model.addAttribute("home", true); // shows the welcome panel on the portal home screen
         Runnable r1 = () -> {
             try {
                 Term t = this.Ts.getCurrentTerm();
