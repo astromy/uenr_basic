@@ -42,7 +42,8 @@ public class SecurityConfig {
                 .requestMatchers("/edit/**").hasAnyAuthority("Admin", "Admin").
                 requestMatchers("/FinancePortal/**").hasAnyAuthority("Finance","Admin")
                 .requestMatchers("/reset","/reset/**","/api/allStudents/","/GetStudentDetails/**",
-                        "/StudentPayment","/AddUserRoles","/AddUserAdmin","/bankPortal/home","/BankPortal/CheckStudent").permitAll().requestMatchers
+                        "/StudentPayment","/AddUserRoles","/AddUserAdmin","/bankPortal/home","/BankPortal/CheckStudent",
+                        "/Paystack/**").permitAll().requestMatchers
                 ("/css/**","/script/**","/css/pro-pics/**","/css/stud-pics/**").permitAll()
                 .anyRequest().authenticated()
                 .and()

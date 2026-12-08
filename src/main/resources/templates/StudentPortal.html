@@ -62,6 +62,11 @@
                     </button>
                     <hr class="sidebar-divider">
 
+                    <a th:href="@{/Paystack/Pay/{id}(id=${user != null ? user : StudentId})}" target="_blank" class="nav-link text-success fw-bold">
+                        <i class="bi bi-credit-card me-2"></i>Pay Fees Online
+                    </a>
+                    <hr class="sidebar-divider">
+
                     <button class="btn btn-link text-start px-0" onclick="showTutorialForm();">
                         <i class="bi bi-laptop-fill me-2"></i>E-Learning
                     </button>

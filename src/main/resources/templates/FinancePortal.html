@@ -813,6 +813,14 @@
 
                         <!--school fees payment-->
 
+                        <div th:if="${id}" class="mb-3">
+                            <a class="btn btn-success" target="_blank"
+                               th:href="@{/Paystack/Pay/{id}(id=${id})}">
+                                <i class="fa fa-credit-card"></i> Pay Online with Paystack
+                            </a>
+                            <small class="d-block text-muted mt-1">Opens a payment link the parent can use directly (card, mobile money, bank).</small>
+                        </div>
+
                         <div th:if="${payment}" style="font-size:12px; ">
 
 
